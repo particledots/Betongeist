@@ -8,7 +8,7 @@ the published build guides, panel pictures and descriptions were used only to un
 In Logic: **Audio Units > particledots > Betongeist** (an audio effect: put it in an Audio FX slot, mono, mono to stereo, or
 stereo).
 
-Status: **0.1.0 (milestone 1 of 1): built and checked, waiting for the test in Logic.**
+Status: **finished. 0.1.0 (milestone 1 of 1) tested in Logic on both Macs on 2026-12-25: works.**
 
 ## Installing
 
@@ -67,6 +67,10 @@ good. With a mono sound the two rooms still drift apart, because they are not qu
 **Drone and Logic.** Logic can stop running an effect once its input is silent. The plugin always tells Logic that its tail
 never ends, so that this does not cut a drone off. With Drone off, the engine itself goes to sleep once the tail is over; a
 silent track then costs next to nothing.
+
+To let it play by itself, put it on a **software instrument track** with any synth loaded: it then plays even while Logic is
+stopped, and no notes are needed (tested in Logic). On an audio track with no audio on it there is no sound: the plugin plays
+only while Logic runs it, and Logic does not seem to run effects there.
 
 **The same every time.** Everything random starts from fixed numbers. An offline bounce always starts from the same place, and
 after a silence long enough for the tail to end the rooms start from the beginning again.
@@ -175,4 +179,13 @@ Fonts: Space Grotesk and Marcellus (SIL Open Font License, licences in `plugin/F
 
 ## Test results
 
-Not tested in Logic yet.
+**Milestone 1 (0.1.0), 2026-12-25: works.** Tested by Bryn in one round, commit f1f2b6d, Actions run 51741035012 (all jobs
+green; auval passed as Apple Silicon and as Intel code; pluginval strictness 5 passed for AU and VST3).
+
+- **M4 Mac mini** (macOS Tahoe, Logic Pro 11.2.2), no issues: installing, the panel as in the approved draft; first load on a
+  drum loop; Note Chopper chopping faster on high notes; On the Grid on the beat; no preset much louder or quieter than the
+  others; no clicks from Filter, Acoustics, F/Back and Input; settings coming back after saving and reopening the project.
+- **Drone** (M4 Mac mini, preset Plays by Itself): on a software instrument track with a synth loaded it plays by itself, also
+  while Logic is stopped. On an audio track with no audio on it there is no sound (see "Drone and Logic").
+- **Intel Mac** (macOS 12.7.8, Logic Pro 10.7.8), no issues: installing, the panel and first load, Total Collapse at Quality
+  8x without dropouts, saving and reopening.
