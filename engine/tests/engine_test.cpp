@@ -527,11 +527,23 @@ static void testRouting()
     // Step: at every opening the filter jumps to a new place, taken from the sound
     {
         auto p = plain(); p.step = 1.0f; p.filter = 0.5f; p.quality = 0; const V in = material (0, sr, 6.0);
-        Engine e; e.setParams (p); e.prepare (sr); std::vector<double> f; std::int64_t seen = 0, before = 0; int jumps = 0; double was = 0.0;
-        run (e, in, in, 240, [&] (long i) { const double now = std::log2 (e.filterNow (0)); if (i > 48000) { f.push_back (now); if (e.openings (0) == before && std::fabs (now - was) > 0.2) ++jumps; } before = seen; seen = e.openings (0); was = now; });     // (an opening at the very end of a block shows in the next one)
+        Engine e; e.setParams (p); e.prepare (sr); std::vector<double> f; std::int64_t seen = -1; int jumps = 0, still = 0; double was = 0.0, most = 0.0;
+        run (e, in, in, 240, [&] (long i)
+        {
+            // (the glide to a new place takes about 10 ms, so only blocks of 5 ms well clear of an opening are compared)
+            const double now = std::log2 (e.filterNow (0));
+            still = e.openings (0) == seen ? still + 1 : 0;
+            seen = e.openings (0);
+            if (i > 48000)
+            {
+                f.push_back (now);
+                if (still >= 3) { most = std::max (most, std::fabs (now - was)); if (std::fabs (now - was) > 0.2) ++jumps; }
+            }
+            was = now;
+        });
         const auto mm = std::minmax_element (f.begin(), f.end());
         CHECK (*mm.second - *mm.first > 2.0, "Step at full moves the filter over %.1f octaves", *mm.second - *mm.first);
-        CHECK (jumps == 0, "and holds it still between openings (%d stray jumps)", jumps);
+        CHECK (jumps == 0, "and holds it still between openings (%d stray jumps, largest move %.3f octaves)", jumps, most);
     }
     // LFO shapes, song sync, every destination, Spread
     for (int s = 0; s < kNumShapes; ++s)
