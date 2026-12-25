@@ -1,0 +1,41 @@
+0 leftInput v1 | Left Input | range 0.0000..1.0000 step 0.0000 | default 0.6000
+1 leftFeedback v1 | Left Feedback | range 0.0000..1.0000 step 0.0000 | default 0.6200
+2 leftFeedbackPush v1 | Left Feedback push | range -1.0000..1.0000 step 0.0000 | default -0.6000
+3 leftQ v1 | Left Q | range 0.0000..1.0000 step 0.0000 | default 0.4500
+4 leftFilterPush v1 | Left Filter push | range -1.0000..1.0000 step 0.0000 | default -0.8000
+5 leftStatic v1 | Left Static | range 0.0000..1.0000 step 0.0000 | default 0.9000
+6 leftLevel v1 | Left Level | range 0.0000..1.0000 step 0.0000 | default 0.7200
+7 rightInput v1 | Right Input | range 0.0000..1.0000 step 0.0000 | default 0.6000
+8 rightFeedback v1 | Right Feedback | range 0.0000..1.0000 step 0.0000 | default 0.6200
+9 rightFeedbackPush v1 | Right Feedback push | range -1.0000..1.0000 step 0.0000 | default -0.6000
+10 rightQ v1 | Right Q | range 0.0000..1.0000 step 0.0000 | default 0.4500
+11 rightFilterPush v1 | Right Filter push | range -1.0000..1.0000 step 0.0000 | default -0.9000
+12 rightStatic v1 | Right Static | range 0.0000..1.0000 step 0.0000 | default 0.9000
+13 rightLevel v1 | Right Level | range 0.0000..1.0000 step 0.0000 | default 0.7200
+14 acoustics v1 | Acoustics | range 0.0000..1.0000 step 0.0000 | default 0.5500
+15 starve v1 | Starve | range 0.0000..1.0000 step 0.0000 | default 0.0800
+16 drone v1 | Drone | range 0.0000..1.0000 step 1.0000 | default 0.0000 | switch
+17 filter v1 | Filter | range 0.0000..1.0000 step 0.0000 | default 0.6650
+18 filterType v1 | Filter type | range 0.0000..2.0000 step 1.0000 | default 0.0000 | choices Low;Band;High
+19 step v1 | Step | range 0.0000..1.0000 step 0.0000 | default 0.0000
+20 divisions v1 | Divisions | range 0.0000..2.0000 step 1.0000 | default 1.0000 | choices / 16 (fast);/ 32 (mid);/ 64 (slow)
+21 chops v1 | Static chops | range 0.0000..1.0000 step 1.0000 | default 0.0000 | choices Room;Dry
+22 tempo v1 | Static tempo | range 0.0000..1.0000 step 1.0000 | default 0.0000 | switch
+23 listensTo v1 | Push listens to | range 0.0000..1.0000 step 1.0000 | default 1.0000 | choices Room;Out
+24 speed v1 | Push speed | range 0.0000..1.0000 step 0.0000 | default 0.5049
+25 link v1 | Link | range 0.0000..1.0000 step 1.0000 | default 0.0000 | switch
+26 lfo1Rate v1 | LFO 1 Rate | range 0.0000..1.0000 step 0.0000 | default 0.3563
+27 lfo1Shape v1 | LFO 1 Shape | range 0.0000..6.0000 step 1.0000 | default 0.0000 | choices Sine;Triangle;Saw up;Saw down;Square;Random steps;Random smooth
+28 lfo1Sync v1 | LFO 1 Sync | range 0.0000..1.0000 step 1.0000 | default 0.0000 | switch
+29 lfo1To v1 | LFO 1 To | range 0.0000..6.0000 step 1.0000 | default 3.0000 | choices Off;Filter;Feedback;Acoustics;Starve;Static;Input
+30 lfo1Amount v1 | LFO 1 Amount | range -1.0000..1.0000 step 0.0000 | default 0.2400
+31 lfo1Spread v1 | LFO 1 Spread | range 0.0000..1.0000 step 0.0000 | default 1.0000
+32 lfo2Rate v1 | LFO 2 Rate | range 0.0000..1.0000 step 0.0000 | default 0.2813
+33 lfo2Shape v1 | LFO 2 Shape | range 0.0000..6.0000 step 1.0000 | default 6.0000 | choices Sine;Triangle;Saw up;Saw down;Square;Random steps;Random smooth
+34 lfo2Sync v1 | LFO 2 Sync | range 0.0000..1.0000 step 1.0000 | default 1.0000 | switch
+35 lfo2To v1 | LFO 2 To | range 0.0000..6.0000 step 1.0000 | default 0.0000 | choices Off;Filter;Feedback;Acoustics;Starve;Static;Input
+36 lfo2Amount v1 | LFO 2 Amount | range -1.0000..1.0000 step 0.0000 | default 0.0000
+37 lfo2Spread v1 | LFO 2 Spread | range 0.0000..1.0000 step 0.0000 | default 0.5000
+38 mix v1 | Mix | range 0.0000..1.0000 step 0.0000 | default 0.6200
+39 out v1 | Out | range 0.0000..1.0000 step 0.0000 | default 0.7200
+40 quality v1 | Quality | range 0.0000..2.0000 step 1.0000 | default 1.0000 | choices 2x;4x;8x
