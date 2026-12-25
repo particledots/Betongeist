@@ -527,11 +527,11 @@ static void testRouting()
     // Step: at every opening the filter jumps to a new place, taken from the sound
     {
         auto p = plain(); p.step = 1.0f; p.filter = 0.5f; p.quality = 0; const V in = material (0, sr, 6.0);
-        Engine e; e.setParams (p); e.prepare (sr); std::vector<double> f; std::int64_t seen = 0; int jumps = 0; double was = 0.0;
-        run (e, in, in, 240, [&] (long i) { const double now = std::log2 (e.filterNow (0)); if (i > 48000) { f.push_back (now); if (e.openings (0) == seen && std::fabs (now - was) > 0.5) ++jumps; } seen = e.openings (0); was = now; });
+        Engine e; e.setParams (p); e.prepare (sr); std::vector<double> f; std::int64_t seen = 0, before = 0; int jumps = 0; double was = 0.0;
+        run (e, in, in, 240, [&] (long i) { const double now = std::log2 (e.filterNow (0)); if (i > 48000) { f.push_back (now); if (e.openings (0) == before && std::fabs (now - was) > 0.2) ++jumps; } before = seen; seen = e.openings (0); was = now; });     // (an opening at the very end of a block shows in the next one)
         const auto mm = std::minmax_element (f.begin(), f.end());
         CHECK (*mm.second - *mm.first > 2.0, "Step at full moves the filter over %.1f octaves", *mm.second - *mm.first);
-        CHECK (jumps < 8, "and holds it still between openings (%d stray jumps)", jumps);
+        CHECK (jumps == 0, "and holds it still between openings (%d stray jumps)", jumps);
     }
     // LFO shapes, song sync, every destination, Spread
     for (int s = 0; s < kNumShapes; ++s)
